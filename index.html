@@ -2860,7 +2860,7 @@ async function limparNavegador(){
 }
 async function limparNavegadorEmPausa(){
   await DB.limparTudo();
-  try { if(typeof localStorage !== "undefined" && localStorage) localStorage.clear(); }
+  try { if(typeof localStorage !== "undefined" && localStorage) Object.keys(localStorage).filter((k) => k.startsWith("lastro.")).forEach((k) => localStorage.removeItem(k)); }   /* só o que é do Lastro: outros sites do mesmo endereço dividem este armazenamento */
   catch(e){ /* armazenamento bloqueado não é motivo para abortar a limpeza */ }
   /* cópia profunda, e não Object.assign: `dicionario` e `categoriaOrigemMapa`
      são objetos aninhados, e entregar a referência de CONFIG_FABRICA ao banco
